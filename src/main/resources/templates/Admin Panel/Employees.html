@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Management | EMS Admin</title>
+
+<link rel="stylesheet" th:href="@{/CSS/Admin Panel/Employees.css}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Admin Sidebar Fragment -->
+    <div th:replace="fragments/Admin Panel/header :: adminHeader"></div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Employee Management</h1>
+            <span>Admin Panel</span>
+        </div>
+
+        <div class="card">
+
+            <div class="actions">
+                <input type="text" id="search" placeholder="Search employee..." onkeyup="searchEmployee()">
+                <a th:href="@{/admin/add-employee}">
+                    <button class="btn">+ Add Employee</button>
+                </a>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Contact</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="empTable"></tbody>
+            </table>
+
+        </div>
+
+        <!-- Admin Footer Fragment -->
+        <div th:replace="fragments/Admin Panel/footer :: adminFooter"></div>
+
+    </div>
+
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <h2 id="formTitle">Add Employee</h2>
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="text" id="dept" placeholder="Department">
+        <input type="text" id="desig" placeholder="Designation">
+        <input type="text" id="phone" placeholder="Contact">
+        <button class="btn" onclick="saveEmployee()">Save</button>
+        <button class="btn delete" onclick="closeModal()">Cancel</button>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script th:src="@{/JavaScript/Admin Panel/Employees.js}"></script>
+
+</body>
+</html>

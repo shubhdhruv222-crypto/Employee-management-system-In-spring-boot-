@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Insights | EMS Employee</title>
+
+<link rel="stylesheet" th:href="@{/CSS/User panel/employee_insights.css}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- User Panel Sidebar Fragment -->
+    <div th:replace="fragments/User Panel/header :: userHeader"></div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <h2>My Performance Insights</h2>
+            <strong>Rahul Sharma</strong>
+        </div>
+
+        <div class="cards">
+            <div class="card"><h3>Attendance %</h3><p id="att">0%</p></div>
+            <div class="card"><h3>Leave Used</h3><p id="leave">0</p></div>
+            <div class="card"><h3>Performance</h3><p id="perf">0%</p></div>
+            <div class="card"><h3>Salary Growth</h3><p id="salary">0%</p></div>
+        </div>
+
+        <div class="grid">
+
+            <div class="section">
+                <h3>Monthly Performance Progress</h3>
+
+                <h4>Attendance</h4>
+                <div class="progress-bar">
+                    <div class="progress-fill green" id="p1">0%</div>
+                </div>
+
+                <h4>Task Completion</h4>
+                <div class="progress-bar">
+                    <div class="progress-fill orange" id="p2">0%</div>
+                </div>
+
+                <h4>Overall Rating</h4>
+                <div class="progress-bar">
+                    <div class="progress-fill green" id="p3">0%</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Achievements & Highlights</h3>
+                <ul class="list">
+                    <li>🏆 Best Performer - Dec 2025</li>
+                    <li>⭐ 100% Attendance - Nov 2025</li>
+                    <li>🚀 Fastest Project Completion Award</li>
+                    <li>🎯 Sales Target Achieved - Q4</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- User Panel Footer Fragment -->
+        <div th:replace="fragments/User Panel/footer :: userFooter"></div>
+
+    </div>
+
+</div>
+
+<script th:src="@{/JavaScript/User panel/employee_insights.js}"></script>
+
+</body>
+</html>

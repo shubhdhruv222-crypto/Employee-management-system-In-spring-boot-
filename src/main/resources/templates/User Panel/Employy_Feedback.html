@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Feedback</title>
+
+<link rel="stylesheet" th:href="@{/CSS/User panel/Employy_Feedback.css}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- User Panel Sidebar Fragment -->
+    <div th:replace="fragments/User Panel/header :: userHeader"></div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="topbar">
+            <h2>Employee Feedback</h2>
+            <div class="user">Rahul Sharma • EMP1025</div>
+        </div>
+
+        <div class="feedback-box">
+            <h3>Send Feedback / Suggestion</h3>
+
+            <form id="feedbackForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Employee ID</label>
+                        <input type="text" id="empId" value="EMP1025" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Employee Name</label>
+                        <input type="text" id="empName" value="Rahul Sharma" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text" id="dept" value="Human Resource" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" id="subject" placeholder="Enter subject">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label>Your Feedback / Suggestion</label>
+                    <textarea id="message" placeholder="Write your message here..."></textarea>
+                </div>
+
+                <button type="submit">Submit Feedback</button>
+
+            </form>
+        </div>
+
+        <!-- User Panel Footer Fragment -->
+        <div th:replace="fragments/User Panel/footer :: userFooter"></div>
+
+    </div>
+
+</div>
+
+<script th:src="@{/JavaScript/User panel/Employy_Feedback.js}"></script>
+
+</body>
+</html>

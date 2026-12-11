@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Department Management | EMS Admin</title>
+
+<link rel="stylesheet" th:href="@{/CSS/Admin Panel/D_management.css}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Admin Sidebar Fragment -->
+    <div th:replace="fragments/Admin Panel/header :: adminHeader"></div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Department Management</h1>
+            <div>Admin Panel</div>
+        </div>
+
+        <div class="grid">
+
+            <!-- Add Department -->
+            <div class="card">
+                <h2 id="formTitle">Add Department</h2>
+
+                <div class="form-group">
+                    <label>Department Name</label>
+                    <input type="text" id="dname" placeholder="Enter department name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Department Head</label>
+                    <select id="dhead" required>
+                        <option value="">Select Department Head</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="ddesc" rows="3" placeholder="Enter description"></textarea>
+                </div>
+
+                <button type="button" class="btn" onclick="saveDepartment()">Save Department</button>
+            </div>
+
+            <!-- Table -->
+            <div class="card">
+                <h2>Department List</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Department</th>
+                            <th>Head</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deptTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- Admin Footer Fragment -->
+        <div th:replace="fragments/Admin Panel/footer :: adminFooter"></div>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script th:src="@{/JavaScript/Admin Panel/D_management.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Employee | EMS Admin</title>
+
+<link rel="stylesheet" th:href="@{/CSS/Admin Panel/Add_employee.css}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Admin Sidebar Fragment -->
+    <div th:replace="fragments/Admin Panel/header :: adminHeader"></div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Add Employee</h1>
+            <span>Employee Management System</span>
+        </div>
+
+        <div class="grid">
+
+            <!-- Form -->
+            <div class="card">
+                <h2>Employee Entry</h2>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <select id="dept" required>
+                        <option value="">Select</option>
+                        <option>IT</option>
+                        <option>HR</option>
+                        <option>Finance</option>
+                        <option>Marketing</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Designation</label>
+                    <input type="text" id="desig" placeholder="Enter designation" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter login password" minlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact</label>
+                    <input type="text" id="phone" placeholder="Enter contact number" required>
+                </div>
+
+                <button type="button" class="btn" onclick="saveEmployee()">Save Employee</button>
+            </div>
+
+            <!-- Table -->
+            <div class="card">
+                <h2>Employee List</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Designation</th>
+                                <th>Contact</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="empTable"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Admin Footer Fragment -->
+        <div th:replace="fragments/Admin Panel/footer :: adminFooter"></div>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script th:src="@{/JavaScript/Admin Panel/Add_employee.js}"></script>
+
+</body>
+</html>

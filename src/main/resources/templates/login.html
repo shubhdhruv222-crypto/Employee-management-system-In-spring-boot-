@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | EMS System</title>
+
+<link rel="stylesheet" th:href="@{/CSS/login.css}">
+</head>
+
+<body>
+
+<div class="login-box" id="loginBox">
+
+    <h2>EMS Login</h2>
+    <p>Secure login to access dashboard</p>
+
+    <!-- Back to Dashboard Button -->
+    <a th:href="@{/}" class="back-btn">← Back to Dashboard</a>
+
+    <div class="form-group">
+        <input type="text" id="username" placeholder=" " autocomplete="off">
+        <label>Username</label>
+    </div>
+
+    <div class="form-group">
+        <input type="password" id="password" placeholder=" ">
+        <label>Password</label>
+        <span class="toggle" onclick="togglePass()">👁</span>
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <div class="error" id="error">Invalid username or password</div>
+
+    <div class="hint">
+        Admin → admin / admin123 <br>
+        Employee → employee / admin123
+    </div>
+
+</div>
+
+<!-- Footer Fragment -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<script th:src="@{/JavaScript/login.js}"></script>
+
+</body>
+</html>

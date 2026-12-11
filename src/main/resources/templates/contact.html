@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | EMS</title>
+
+<link rel="stylesheet" th:href="@{/CSS/contact.css}">
+</head>
+
+<body>
+
+<!-- Header Fragment -->
+<div th:replace="fragments/header :: header"></div>
+
+<div class="contact-wrapper">
+
+    <div class="contact-info">
+        <h2>Contact Information</h2>
+        <p>Feel free to contact us for any query, support, or feedback regarding the Employee Management System.</p>
+
+        <div class="info-box"><b>📍 Address:</b> Ahmedabad, Gujarat, India</div>
+        <div class="info-box"><b>📞 Phone:</b> +91 98765 43210</div>
+        <div class="info-box"><b>📧 Email:</b> support@emsproject.com</div>
+        <div class="info-box"><b>⏰ Working Hours:</b> Mon - Sat (9:00 AM – 6:00 PM)</div>
+    </div>
+
+    <div class="contact-form">
+        <h2>Send Us a Message</h2>
+        <form onsubmit="return showPopup()">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="text" placeholder="Subject" required>
+            <textarea placeholder="Your Message..." required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+</div>
+
+<!-- Footer Fragment -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<!-- Popup -->
+<div class="popup-overlay" id="popup">
+    <div class="popup-box">
+        <h3>Login Required</h3>
+        <p>Please login first to send your message.</p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+<script th:src="@{/JavaScript/contact.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance System | EMS</title>
+
+<link rel="stylesheet" th:href="@{/CSS/User Panel/attendance.css}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- User Panel Header (Sidebar Fragment) -->
+    <div th:replace="fragments/User Panel/header :: userHeader"></div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="topbar">
+            <h2>Attendance System</h2>
+            <div class="user">Rahul Sharma • EMP1025</div>
+        </div>
+
+        <div class="attendance-box">
+
+            <!-- Punch In/Out -->
+            <div class="punch-box">
+                <div class="status">
+                    Status: <span id="todayStatus">Not Marked</span>
+                </div>
+                <div class="btn-group">
+                    <button class="in" onclick="punchIn()">Punch In</button>
+                    <button class="out" onclick="punchOut()">Punch Out</button>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="summary">
+                <div class="sum-card"><h3 id="p">0</h3><span>Present</span></div>
+                <div class="sum-card"><h3 id="a">0</h3><span>Absent</span></div>
+                <div class="sum-card"><h3 id="l">0</h3><span>Leave</span></div>
+                <div class="sum-card"><h3 id="per">0%</h3><span>Attendance %</span></div>
+            </div>
+
+            <!-- Table -->
+            <table id="table"></table>
+
+        </div>
+
+        <!-- User Panel Footer Fragment -->
+        <div th:replace="fragments/User Panel/footer :: userFooter"></div>
+
+    </div>
+
+</div>
+
+<script th:src="@{/JavaScript/User Panel/attendance.js}"></script>
+
+</body>
+</html>

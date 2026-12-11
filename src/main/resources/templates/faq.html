@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ | EMS</title>
+
+<link rel="stylesheet" th:href="@{/CSS/faq.css}">
+</head>
+
+<body>
+
+<!-- Header Fragment -->
+<div th:replace="fragments/header :: header"></div>
+
+<div class="faq-wrapper">
+    <h1>Frequently Asked Questions (FAQ)</h1>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+            What is Employee Management System (EMS)?
+            <span>+</span>
+        </div>
+        <div class="faq-answer">
+            EMS is a digital platform used to manage employee records, attendance, salary, leave requests, and feedback.
+        </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+            Who can use this system?
+            <span>+</span>
+        </div>
+        <div class="faq-answer">
+            Admins, HR managers, and employees can use this system.
+        </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+            Is login required?
+            <span>+</span>
+        </div>
+        <div class="faq-answer">
+            Yes, login is required to maintain system security.
+        </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+            Can employees apply for leave online?
+            <span>+</span>
+        </div>
+        <div class="faq-answer">
+            Yes, employees can submit and track leave requests online.
+        </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+            How is salary managed?
+            <span>+</span>
+        </div>
+        <div class="faq-answer">
+            Salary includes payroll calculation, deductions, allowances, and payslip generation.
+        </div>
+    </div>
+</div>
+
+<!-- Footer Fragment -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<!-- Popup -->
+<div class="popup-overlay" id="popup">
+    <div class="popup-box">
+        <h3>Login Required</h3>
+        <p>Please login first to access feedback panel.</p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+<script th:src="@{/JavaScript/faq.js}"></script>
+
+</body>
+</html>

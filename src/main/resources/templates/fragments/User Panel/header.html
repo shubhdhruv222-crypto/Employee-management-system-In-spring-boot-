@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="userHeader">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="brand">EMS Panel</div>
+
+        <a th:href="@{/employee/dashboard}" class="nav-link">🏠 Dashboard</a>
+        <a th:href="@{/employee/profile}" class="nav-link">👤 My Profile</a>
+        <a th:href="@{/employee/insights}" class="nav-link">📊 My Insights</a>
+        <a th:href="@{/employee/salary}" class="nav-link">💰 Salary Status</a>
+        <a th:href="@{/employee/leave}" class="nav-link">📝 Leave Request</a>
+        <a th:href="@{/employee/feedback}" class="nav-link">💬 Feedback</a>
+        <a th:href="@{/employee/attendance}" class="nav-link">📊 Attendance</a>
+
+        <a th:href="@{/}" class="nav-link logout">🚪 Logout</a>
+    </div>
+
+</div>
+
+</body>
+</html>

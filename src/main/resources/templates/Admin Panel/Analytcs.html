@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics Dashboard | EMS Admin</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" th:href="@{/CSS/Admin Panel/Analytcs.css}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Admin Sidebar Fragment -->
+    <div th:replace="fragments/Admin Panel/header :: adminHeader"></div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Analytics Dashboard</h1>
+            <span>Company Performance Overview</span>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="cards">
+            <div class="card">
+                <h2>128</h2>
+                <p>Total Employees</p>
+            </div>
+            <div class="card">
+                <h2>92%</h2>
+                <p>Avg Attendance</p>
+            </div>
+            <div class="card">
+                <h2>₹6.8L</h2>
+                <p>Monthly Payroll</p>
+            </div>
+            <div class="card">
+                <h2>18</h2>
+                <p>Leave Requests</p>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="chart-grid">
+
+            <div class="chart-card">
+                <h3>Monthly Attendance Trend</h3>
+                <canvas id="attendanceChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Department Wise Employees</h3>
+                <canvas id="deptChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Monthly Salary Expense</h3>
+                <canvas id="salaryChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Leave Status Distribution</h3>
+                <canvas id="leaveChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- Admin Footer Fragment -->
+        <div th:replace="fragments/Admin Panel/footer :: adminFooter"></div>
+
+    </div>
+
+</div>
+
+<script th:src="@{/JavaScript/Admin Panel/Analytcs.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="adminHeader">
+
+    <div class="sidebar">
+        <div class="brand">EMS Admin</div>
+        <a th:href="@{/admin/dashboard}" class="nav-link">🏠 Dashboard</a>
+        <a th:href="@{/admin/add-employee}" class="nav-link">➕ Add Employee</a>
+        <a th:href="@{/admin/employees}" class="nav-link">👨‍💼 Employees</a>
+        <a th:href="@{/admin/departments}" class="nav-link">🏢 Departments</a>
+        <a th:href="@{/admin/salary}" class="nav-link">💰 Salary</a>
+        <a th:href="@{/admin/leave}" class="nav-link">📝 Leave</a>
+        <a th:href="@{/admin/analytics}" class="nav-link">📊 Analytics</a>
+        <a th:href="@{/admin/logs}" class="nav-link">🛡 Logs</a>
+        <a th:href="@{/}" class="nav-link logout">🚪 Logout</a>
+    </div>
+
+</div>
+
+</body>
+</html>

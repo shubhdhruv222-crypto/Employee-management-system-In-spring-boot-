@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Management System | EMS</title>
+
+<link rel="stylesheet" th:href="@{/CSS/index.css}">
+</head>
+
+<body>
+
+<!-- Header Fragment -->
+<div th:replace="fragments/header :: header"></div>
+
+<div class="hero">
+    <div class="hero-text">
+        <h1>Modern <span>Employee Management System</span></h1>
+        <p>
+            A complete digital platform to manage employee profiles, attendance,
+            salary, leave requests, and feedback in a professional and secure way.
+        </p>
+        <a th:href="@{/login}" class="cta">Launch System</a>
+    </div>
+    <div class="hero-img">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat-card"><h2 id="s1">0</h2><p>Employees Managed</p></div>
+    <div class="stat-card"><h2 id="s2">0</h2><p>Leave Requests</p></div>
+    <div class="stat-card"><h2 id="s3">0</h2><p>Accuracy Rate</p></div>
+    <div class="stat-card"><h2 id="s4">0</h2><p>System Availability</p></div>
+</div>
+
+<div class="features">
+    <h2>Core Features</h2>
+    <div class="feature-grid">
+        <div class="feature-card">Employee Profile</div>
+        <div class="feature-card">Salary Management</div>
+        <div class="feature-card">Leave Workflow</div>
+        <div class="feature-card">Attendance Tracking</div>
+        <div class="feature-card">Feedback System</div>
+        <div class="feature-card">Admin Control</div>
+    </div>
+</div>
+
+<div class="workflow">
+    <h2>System Workflow</h2>
+    <div class="flow">
+        <div class="flow-box">Login → Dashboard</div>
+        <div class="flow-box">Profile & Salary</div>
+        <div class="flow-box">Attendance & Leave</div>
+        <div class="flow-box">Feedback → Admin</div>
+    </div>
+</div>
+
+<div class="brand-section">
+    <div class="brand-box">
+        <h2>Brand Ambassador</h2>
+        <p>Project Presented & Managed by <span>Rohit Sharma</span></p>
+        <p>BCA Semester 4 | Social Media Marketing (SMM) Project</p>
+    </div>
+</div>
+
+<!-- Footer Fragment -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<div class="popup-overlay" id="popup">
+    <div class="popup-box">
+        <h3>Login Required</h3>
+        <p>Please login first to access feedback panel.</p>
+        <button type="button" onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+<script th:src="@{/JavaScript/index.js}"></script>
+
+</body>
+</html>
